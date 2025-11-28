@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="admin-dashboard-syles.css">
+</head>
+<body>
+    <!-- Admin Dashboard -->
+    <div class="dashboard-container">
+        <div class="header">
+            <h1>👨‍💼 Admin Dashboard</h1>
+            <div class="header-right">
+                <span id="adminWelcome">Welcome, Admin</span>
+                <button class="logout-btn" onclick="handleLogout()">Logout</button>
+            </div>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="active" onclick="switchTab('students')">👥 All Students</button>
+            <button onclick="switchTab('recruiters')">🏢 All Recruiters</button>
+        </div>
+
+        <div class="content">
+            <!-- Students Tab -->
+                            <div id="studentsTab" class="tab-content active">
+                    <h2 style="margin-bottom: 20px;">All Students</h2>
+                    <button class="btn btn-primary" style="margin-bottom: 20px; max-width: 200px;" onclick="loadAllStudents()">Load Students</button>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Username</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Actions</th> <!-- Delete button will appear here -->
+                                </tr>
+                            </thead>
+                            <tbody id="studentsList">
+                                <tr>
+                                    <td colspan="4" style="text-align: center; padding: 40px; color: #999;">
+                                        Click "Load Students" to view all students
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+
+
+            <!-- Recruiters Tab -->
+            <div id="recruitersTab" class="tab-content">
+                <h2 style="margin-bottom: 20px;">All Recruiters</h2>
+                <button class="btn btn-primary" style="margin-bottom: 20px; max-width: 200px;" onclick="loadAllRecruiters()">Load Recruiters</button>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Company Name</th>
+                                <th>Email</th>
+                                <th>Job Type</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recruitersList">
+                            <tr>
+                                <td colspan="5" style="text-align: center; padding: 40px; color: #999;">
+                                    Click "Load Recruiters" to view all recruiters
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin-dashboard-script.js"></script>
+</body>
+</html>

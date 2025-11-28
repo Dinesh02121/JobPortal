@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recruiter Dashboard</title>
+    <link rel="stylesheet" href="recruiter-dashboard-style.css">
+</head>
+<body>
+    <!-- Recruiter Dashboard -->
+    <div class="dashboard-container">
+        <div class="header">
+            <h1>🏢 Recruiter Dashboard</h1>
+            <div class="header-right">
+                <span id="recruiterWelcome">Welcome, Recruiter</span>
+                <button class="logout-btn" onclick="handleLogout()">Logout</button>
+            </div>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="active" onclick="switchTab('overview')">📊 Overview</button>
+            <button onclick="switchTab('postJob')">📝 Post Job</button>
+            <button onclick="switchTab('myJobs')">💼 My Posted Jobs</button>
+            <button onclick="switchTab('profile')">👤 My Profile</button>
+        </div>
+
+        <div class="content">
+            <!-- Overview Tab -->
+            <div id="overviewTab" class="tab-content active">
+                <h2 style="margin-bottom: 20px; color: #333;">Dashboard Overview</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">💼</div>
+                        <div>
+                            <h3>Total Jobs Posted</h3>
+                            <div class="number" id="totalJobs">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🏢</div>
+                        <div>
+                            <h3>Company</h3>
+                            <div class="number" id="companyName" style="font-size: 20px;">-</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📋</div>
+                        <div>
+                            <h3>Job Type</h3>
+                            <div class="number" id="jobType" style="font-size: 20px;">-</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Post Job Tab -->
+            <div id="postJobTab" class="tab-content">
+                <h2 style="margin-bottom: 20px; color: #333;">Post a New Job</h2>
+                <div class="form-card">
+                    <div class="form-group">
+                        <label>Job Title <span class="required">*</span></label>
+                        <input type="text" id="jobTitle" placeholder="e.g., Senior Software Engineer">
+                    </div>
+                    <div class="form-group">
+                        <label>Company <span class="required">*</span></label>
+                        <input type="text" id="jobCompany" placeholder="Enter company name">
+                    </div>
+                    <div class="form-group">
+                        <label>Salary Range <span class="required">*</span></label>
+                        <input type="text" id="jobSalary" placeholder="e.g., $50,000 - $70,000 per year">
+                    </div>
+                    <div class="form-group">
+                        <label>Job Description <span class="required">*</span></label>
+                        <textarea id="jobDescription" placeholder="Enter detailed job description, requirements, and responsibilities" rows="6"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Location <span class="required">*</span></label>
+                        <input type="text" id="jobLocation" placeholder="e.g., New York, NY or Remote">
+                    </div>
+                    <div class="form-group">
+                        <label>Employment Type</label>
+                        <select id="jobEmploymentType">
+                            <option value="">Select Type</option>
+                            <option value="Full-time">Full-time</option>
+                            <option value="Part-time">Part-time</option>
+                            <option value="Contract">Contract</option>
+                            <option value="Internship">Internship</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" onclick="handlePostJob()">
+                        <span>Post Job</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- My Jobs Tab -->
+            <div id="myJobsTab" class="tab-content">
+                <h2 style="margin-bottom: 20px; color: #333;">My Posted Jobs</h2>
+                <button class="btn btn-primary" style="margin-bottom: 20px; max-width: 200px;" onclick="loadMyPostedJobs()">Refresh Jobs</button>
+                <div id="postedJobsContainer" class="jobs-grid">
+                    <div class="empty-message">Click "Refresh Jobs" to load your posted jobs</div>
+                </div>
+            </div>
+
+            <!-- Profile Tab -->
+            <div id="profileTab" class="tab-content">
+                <h2 style="margin-bottom: 20px; color: #333;">My Profile</h2>
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <span id="avatarInitials">R</span>
+                        </div>
+                        <div>
+                            <h3 id="profileCompanyName">Company Name</h3>
+                            <p id="profileEmail">email@example.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-details">
+                        <div class="profile-field">
+                            <label>Recruiter ID</label>
+                            <p id="profileId">-</p>
+                        </div>
+                        <div class="profile-field">
+                            <label>Company Name</label>
+                            <p id="profileCompany">-</p>
+                        </div>
+                        <div class="profile-field">
+                            <label>Email</label>
+                            <p id="profileEmailDetail">-</p>
+                        </div>
+                        <div class="profile-field">
+                            <label>Job Type Preference</label>
+                            <p id="profileJobType">-</p>
+                        </div>
+                        <div class="profile-field">
+                            <label>Total Jobs Posted</label>
+                            <p id="profileTotalJobs">0</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="recruiter-dashboard-script.js"></script>
+</body>
+</html>

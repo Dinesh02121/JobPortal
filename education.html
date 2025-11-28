@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Education Management</title>
+    <link rel="stylesheet" href="education-script.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 Education Management</h1>
+            <p>Add and manage your educational qualifications</p>
+        </div>
+
+        <div class="content">
+            <a href="profile.html" class="back-link">← Back to Profile</a>
+
+            <!-- 10th Standard Section -->
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">10th Standard</h2>
+                    <button class="add-btn" onclick="toggleForm('tenth')">+ add</button>
+                </div>
+                <div id="tenth-display" class="empty-state edu-display-box">
+                    Add Secondary Education Details here.
+                </div>
+
+                <div id="tenth-form" class="form-container">
+                    <form onsubmit="saveEducation(event, 'tenth')">
+                        <input type="hidden" name="studentId" id="tenth-studentId">
+                        <input type="hidden" name="educationType" value="10th">
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label>School Name *</label>
+                                <input type="text" name="schoolName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>School State *</label>
+                                <input type="text" name="schoolState" required>
+                            </div>
+                        </div>
+
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label>Board *</label>
+                                <select name="board" required>
+                                    <option value="">Select Board</option>
+                                    <option value="CBSE">CBSE</option>
+                                    <option value="ICSE">ICSE</option>
+                                    <option value="State Board">State Board</option>
+                                    <option value="IB">IB</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Passing Year *</label>
+                                <input type="number" name="passingYear" min="1990" max="2030" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Marks/Percentage *</label>
+                            <input type="number" name="marks" min="0" max="100" step="0.01" required>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="cancelForm('tenth')">Cancel</button>
+                            <button type="submit" class="btn btn-primary">💾 Save</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- 12th Standard Section -->
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">12th Standard</h2>
+                    <button class="add-btn" onclick="toggleForm('twelfth')">+ add</button>
+                </div>
+                <div id="twelfth-display" class="empty-state edu-display-box">
+                    Add Senior Secondary Education Details here.
+                </div>
+
+                <div id="twelfth-form" class="form-container">
+                    <form onsubmit="saveEducation(event, 'twelfth')">
+                        <input type="hidden" name="studentId" id="twelfth-studentId">
+                        <input type="hidden" name="educationType" value="12th">
+
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label>School Name *</label>
+                                <input type="text" name="schoolName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>School State *</label>
+                                <input type="text" name="schoolState" required>
+                            </div>
+                        </div>
+
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label>Board *</label>
+                                <select name="board" required>
+                                    <option value="">Select Board</option>
+                                    <option value="CBSE">CBSE</option>
+                                    <option value="ICSE">ICSE</option>
+                                    <option value="State Board">State Board</option>
+                                    <option value="IB">IB</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Passing Year *</label>
+                                <input type="number" name="passingYear" min="1990" max="2030" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Marks/Percentage *</label>
+                            <input type="number" name="marks" min="0" max="100" step="0.01" required>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="cancelForm('twelfth')">Cancel</button>
+                            <button type="submit" class="btn btn-primary">💾 Save</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+
+            <!-- Diploma Section -->
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">Diploma</h2>
+                    <button class="add-btn" onclick="toggleForm('diploma')">+ add</button>
+                </div>
+                <div id="diploma-display" class="empty-state edu-display-box">
+                    You can add any Diploma, if you don't have Senior Secondary education.
+                </div>
+
+                <div id="diploma-form" class="form-container">
+                    <form onsubmit="saveEducation(event, 'diploma')">
+                        <input type="hidden" name="studentId" id="diploma-studentId">
+                        <input type="hidden" name="educationType" value="diploma">
+
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label>Institute Name *</label>
+                                <input type="text" name="instituteName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Institute State *</label>
+                                <input type="text" name="instituteState" required>
+                            </div>
+                        </div>
+
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label>Course *</label>
+                                <input type="text" name="course" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Specialization</label>
+                                <input type="text" name="specialization">
+                            </div>
+                        </div>
+
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label>Course Type *</label>
+                                <select name="courseType" required>
+                                    <option value="">Select Type</option>
+                                    <option value="Full Time">Full Time</option>
+                                    <option value="Part Time">Part Time</option>
+                                    <option value="Distance">Distance</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Start Year *</label>
+                                <input type="number" name="startYear" min="1990" max="2030" required>
+                            </div>
+                        </div>
+
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label>End Year *</label>
+                                <input type="number" name="endYear" min="1990" max="2035" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Percentage *</label>
+                                <input type="number" name="percentage" min="0" max="100" step="0.01" required>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="cancelForm('diploma')">Cancel</button>
+                            <button type="submit" class="btn btn-primary">💾 Save</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- College Section -->
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">College / Other Degrees</h2>
+                    <button class="add-btn" onclick="toggleForm('college')">+ add</button>
+                </div>
+                <div id="college-display" class="empty-state edu-display-box">
+                    Add Other Degrees here, If any.
+                </div>
+
+                <div id="college-form" class="form-container">
+                    <form onsubmit="saveEducation(event, 'college')">
+                        <input type="hidden" name="studentId" id="college-studentId">
+                        <input type="hidden" name="educationType" value="college">
+
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label>Institute Name *</label>
+                                <input type="text" name="instituteName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Institute State *</label>
+                                <input type="text" name="instituteState" required>
+                            </div>
+                        </div>
+
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label>Course *</label>
+                                <input type="text" name="course" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Specialization</label>
+                                <input type="text" name="specialization">
+                            </div>
+                        </div>
+
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label>Course Type *</label>
+                                <select name="courseType" required>
+                                    <option value="">Select Type</option>
+                                    <option value="Full Time">Full Time</option>
+                                    <option value="Part Time">Part Time</option>
+                                    <option value="Distance">Distance</option>
+                                    <option value="Online">Online</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Start Year *</label>
+                                <input type="number" name="startYear" min="1990" max="2030" required>
+                            </div>
+                        </div>
+
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label>End Year *</label>
+                                <input type="number" name="endYear" min="1990" max="2035" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Percentage *</label>
+                                <input type="number" name="percentage" min="0" max="100" step="0.01" required>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="cancelForm('college')">Cancel</button>
+                            <button type="submit" class="btn btn-primary">💾 Save</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="notification" class="notification"></div>
+
+    <script src="education-styles.js"></script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="student-dashboard-style.css">
+</head>
+<body>
+    <!-- Dashboard -->
+    <div class="dashboard-container">
+        <div class="header">
+            <h1>📚 Student Dashboard</h1>
+            <div class="header-right">
+                <span id="welcomeUser">Welcome, User</span>
+                <button class="logout-btn" onclick="handleLogout()">Logout</button>
+            </div>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="active" onclick="switchTab('dashboard', event)">📊 Dashboard</button>
+            <button onclick="switchTab('jobs', event)">💼 Jobs</button>
+            <button onclick="switchTab('myJobs', event)">📋 My Applied Jobs</button>
+            <button onclick="switchTab('profile', event)">👤 My Profile</button>
+        </div>
+
+        <div class="content">
+            <!-- Dashboard Tab -->
+            <div id="dashboardTab" class="tab-content active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div>
+                            <h3>Total Students</h3>
+                            <div class="number" id="totalStudents">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div>
+                            <h3>Logged In As</h3>
+                            <div class="number" id="loggedUser">User</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Jobs Tab -->
+            <div id="jobsTab" class="tab-content">
+                <button class="btn btn-primary load-btn" onclick="loadAllJobs()">Load All Jobs</button>
+                <div id="allJobsContainer" class="jobs-grid"></div>
+            </div>
+
+            <!-- My Applied Jobs Tab -->
+            <div id="myJobsTab" class="tab-content">
+                <button class="btn btn-primary load-btn" onclick="loadMyJobs()">Load My Applied Jobs</button>
+                <div id="jobsContainer" class="jobs-grid"></div>
+            </div>
+
+            <!-- Profile Tab with Education -->
+            <div id="profileTab" class="tab-content">
+                <!-- Basic Profile Section -->
+                <div class="profile-section">
+                    <h2 class="section-heading">👤 My Profile</h2>
+                    
+                    <!-- Profile Display -->
+                    <div id="profileDisplay" style="margin-bottom: 30px;">
+                        <button class="btn btn-primary load-btn" onclick="loadMyProfile()">Load My Profile</button>
+                        <div id="profileContainer"></div>
+                    </div>
+
+                    <!-- Profile Update Form -->
+                    <div class="profile-form-container">
+                        <h3 class="sub-heading">Update Basic Information</h3>
+                        <div class="profile-card">
+                            <div class="form-group">
+                                <label>Full Name *</label>
+                                <input type="text" id="profileFullName" placeholder="Enter full name">
+                            </div>
+                            <div class="form-group">
+                                <label>Gender *</label>
+                                <select id="profileGender">
+                                    <option value="">Select Gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Mobile Number *</label>
+                                <input type="tel" id="profileMobile" placeholder="Enter 10-digit mobile number" maxlength="10">
+                            </div>
+                            <div class="form-group">
+                                <label>Date of Birth *</label>
+                                <input type="date" id="profileDob">
+                            </div>
+                            <button class="btn btn-primary" onclick="saveStudentProfile()">💾 Save Profile</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Saved Education Display Section -->
+                <div class="saved-education-section">
+                    <div class="saved-edu-header">
+                        <h2 class="section-heading">📖 My Education Details</h2>
+                        <button class="btn btn-primary" onclick="openEducationModal('add')">➕ Add / Edit Education</button>
+                    </div>
+                    <button class="btn btn-secondary load-btn" onclick="loadSavedEducation()">🔄 Refresh Education Records</button>
+                    
+                    <!-- School Education Display -->
+                    <div id="savedSchoolEducation" class="education-display-container">
+                        <h4 class="edu-title">📚 Saved School Education</h4>
+                        <p class="edu-empty-text">Click refresh to load your education records</p>
+                    </div>
+                    
+                    <!-- College Education Display -->
+                    <div id="savedCollegeEducation" class="education-display-container">
+                        <h4 class="edu-title">🎓 Saved College Education</h4>
+                        <p class="edu-empty-text">Click refresh to load your education records</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Education Modal -->
+    <div id="educationModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="educationModalTitle">Add Education</h3>
+                <button class="modal-close" onclick="closeEducationModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <!-- Education Type Selection -->
+                <div class="education-type-selector">
+                    <div class="form-group">
+                        <label>Select Education Type *</label>
+                        <select id="educationType" onchange="handleEducationTypeChange()">
+                            <option value="">-- Choose Education Type --</option>
+                            <option value="school">School Education (10th/12th)</option>
+                            <option value="institute">College/Institute Education</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- School Education Form -->
+                <div id="schoolEducationForm" class="education-form">
+                    <h3 class="sub-heading">📚 School Education Details</h3>
+                    <form id="schoolForm" onsubmit="saveSchoolEducation(event)">
+                        <div class="form-group">
+                            <label>Class *</label>
+                            <select id="classType" required>
+                                <option value="">Select Class</option>
+                                <option value="10th">10th Class</option>
+                                <option value="12th">12th Class</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>School Name *</label>
+                                <input type="text" id="schoolName" placeholder="Enter school name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>School State *</label>
+                                <input type="text" id="schoolState" placeholder="Enter state" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Board *</label>
+                                <select id="board" required>
+                                    <option value="">Select Board</option>
+                                    <option value="CBSE">CBSE</option>
+                                    <option value="ICSE">ICSE</option>
+                                    <option value="State Board">State Board</option>
+                                    <option value="IB">IB</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Passing Year *</label>
+                                <input type="number" id="passingYear" min="1990" max="2035" placeholder="e.g., 2020" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Marks/Percentage *</label>
+                            <input type="number" id="marks" min="0" max="100" step="0.01" placeholder="Enter percentage" required>
+                        </div>
+
+                        <div class="form-buttons">
+                            <button type="submit" class="btn btn-primary">💾 Save School Education</button>
+                            <button type="button" class="btn btn-secondary" onclick="resetEducationForm('school')">🔄 Reset</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- College/Institute Education Form -->
+                <div id="collegeEducationForm" class="education-form">
+                    <h3 class="sub-heading">🎓 College/Institute Education Details</h3>
+                    <form id="collegeForm" onsubmit="saveCollegeEducation(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Institute Name *</label>
+                                <input type="text" id="instituteName" placeholder="Enter institute name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Institute State *</label>
+                                <input type="text" id="instituteState" placeholder="Enter state" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Course *</label>
+                                <input type="text" id="course" placeholder="e.g., B.Tech, MBA, M.Sc" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Specialization</label>
+                                <input type="text" id="specialization" placeholder="e.g., Computer Science">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Course Type *</label>
+                                <select id="courseType" required>
+                                    <option value="">Select Type</option>
+                                    <option value="Full Time">Full Time</option>
+                                    <option value="Part Time">Part Time</option>
+                                    <option value="Distance">Distance</option>
+                                    <option value="Online">Online</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Percentage/CGPA *</label>
+                                <input type="number" id="percentage" min="0" max="100" step="0.01" placeholder="Enter percentage" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Start Year *</label>
+                                <input type="number" id="startYear" min="1990" max="2035" placeholder="e.g., 2018" required>
+                            </div>
+                            <div class="form-group">
+                                <label>End Year *</label>
+                                <input type="number" id="endYear" min="1990" max="2035" placeholder="e.g., 2022" required>
+                            </div>
+                        </div>
+
+                        <div class="form-buttons">
+                            <button type="submit" class="btn btn-primary">💾 Save College Education</button>
+                            <button type="button" class="btn btn-secondary" onclick="resetEducationForm('college')">🔄 Reset</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="notification" class="notification"></div>
+
+    <script src="student-dashboard-script.js"></script>
+</body>
+</html>
